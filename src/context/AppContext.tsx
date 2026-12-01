@@ -34,7 +34,7 @@ interface AppContextType {
   resetPassword: (email: string) => Promise<boolean>;
 
   cart: CartItem[];
-  addToCart: (product: Product, size: string, color: string, qty?: number, customMeasurements?: CartItem['customMeasurements']) => void;
+  addToCart: (product: Product, size: string, color: string, qty?: number) => void;
   removeFromCart: (id: number, size: string, color: string) => void;
   updateQuantity: (id: number, size: string, color: string, qty: number) => void;
   clearCart: () => void;
@@ -302,15 +302,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, []);
 
   /* ───── Cart ───── */
-  const addToCart = (product: Product, size: string, color: string, qty = 1, customMeasurements?: CartItem['customMeasurements']) => {
+  const addToCart = (product: Product, size: string, color: string, qty = 1) => {
     setCart(prev => {
-      if (size === 'Custom') {
-        return [...prev, { ...product, quantity: qty, selectedSize: size, selectedColor: color, customMeasurements }];
-      }
-      const existing = prev.find(i => i.id === product.id && i.selectedSize === size && i.selectedColor === color && !i.customMeasurements);
+      const existing = prev.find(i => i.id === product.id && i.selectedSize === size && i.selectedColor === color);
       if (existing) {
         return prev.map(i =>
-          i.id === product.id && i.selectedSize === size && i.selectedColor === color && !i.customMeasurements
+          i.id === product.id && i.selectedSize === size && i.selectedColor === color
             ? { ...i, quantity: i.quantity + qty }
             : i
         );

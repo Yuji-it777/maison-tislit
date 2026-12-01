@@ -89,6 +89,13 @@ const COLOR_NAMES: Record<string, { en: string; nl: string }> = {
   'dorée': { en: 'gold', nl: 'goud' },
   'doree': { en: 'gold', nl: 'goud' },
   'multicolore': { en: 'multicolor', nl: 'multicolor' },
+  'vert sauge': { en: 'sage green', nl: 'saliegroen' },
+  'blanc lait': { en: 'white milk', nl: 'melkwit' },
+  'taupe': { en: 'taupe', nl: 'taupe' },
+  'prune': { en: 'plum', nl: 'pruim' },
+  'violet aubergine': { en: 'purple aubergine', nl: 'paars aubergine' },
+  'vert olive': { en: 'olive green', nl: 'olijfgroen' },
+  'noir anthracite': { en: 'charcoal black', nl: 'antracietzwart' },
 };
 
 export function colorName(color: string, locale: Locale): string {

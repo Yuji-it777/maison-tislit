@@ -4,6 +4,7 @@ import { Product } from '../types';
 // Returns null when no fabric is stated — structured data must never guess.
 const FABRIC_TERMS: Array<[RegExp, string]> = [
   [/velvet|velours/i, 'Velvet'],
+  [/tweed|boucl[eé]/i, 'Tweed'],
   [/cr[eê]pe/i, 'Crepe'],
   [/cotton|coton/i, 'Cotton'],
   [/satin/i, 'Satin'],
