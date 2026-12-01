@@ -41,17 +41,6 @@ export function buildWhatsAppOrderUrl(params: {
     const name = productName(item, isEn ? 'en' : 'nl');
     const opts = [item.selectedSize, item.selectedColor].filter(Boolean).join(', ');
     lines.push(`${i + 1}. ${name}${opts ? ` — ${opts}` : ''} ×${item.quantity}`);
-    if (item.customMeasurements) {
-      const m = item.customMeasurements;
-      const parts = [
-        `${isEn ? 'Shoulders' : 'Schouders'}: ${m.shoulders}`,
-        `${isEn ? 'Bust' : 'Borst'}: ${m.bust}`,
-        `${isEn ? 'Waist' : 'Taille'}: ${m.waist}`,
-        `${isEn ? 'Hips' : 'Heupen'}: ${m.hips}`,
-        `${isEn ? 'Length' : 'Lengte'}: ${m.length}`,
-      ].filter(p => !p.endsWith(': '));
-      if (parts.length) lines.push(`   (${parts.join(' • ')})`);
-    }
     lines.push(`   → ${item.quantity} × ${formatPrice(item.price)} = ${formatPrice(item.price * item.quantity)}`);
   });
 

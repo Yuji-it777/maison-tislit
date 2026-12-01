@@ -60,7 +60,6 @@ export default function CheckoutPage() {
         price: item.price,
         size: item.selectedSize,
         color: item.selectedColor,
-        custom_measurements: item.customMeasurements ? JSON.stringify(item.customMeasurements) : null,
       })));
 
       const whatsappUrl = buildWhatsAppOrderUrl({

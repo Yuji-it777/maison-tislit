@@ -73,18 +73,6 @@ export default function CartPage() {
                     <span className="text-xs text-stone-500 bg-stone-100 px-2 py-1 rounded">{t('cart.size')} {item.selectedSize}</span>
                     <span className="text-xs text-stone-500 bg-stone-100 px-2 py-1 rounded">{t('cart.color')} {colorName(item.selectedColor, locale)}</span>
                   </div>
-                  {item.customMeasurements && (
-                    <div className="mt-2 text-[10px] text-stone-500 bg-stone-50 p-2 rounded border border-stone-100">
-                      <span className="font-semibold block mb-1">{locale === 'en' ? 'Custom measurements (cm):' : 'Maten op maat (cm):'}</span>
-                      <div className="flex flex-wrap gap-x-3 gap-y-1">
-                        <span>{locale === 'en' ? 'Shoulders' : 'Schouders'}: {item.customMeasurements.shoulders}</span>
-                        <span>{locale === 'en' ? 'Bust' : 'Borst'}: {item.customMeasurements.bust}</span>
-                        <span>{locale === 'en' ? 'Waist' : 'Taille'}: {item.customMeasurements.waist}</span>
-                        <span>{locale === 'en' ? 'Hips' : 'Heupen'}: {item.customMeasurements.hips}</span>
-                        <span>{locale === 'en' ? 'Length' : 'Lengte'}: {item.customMeasurements.length}</span>
-                      </div>
-                    </div>
-                  )}
                 </div>
                 <div className="flex items-center justify-between mt-4">
                   <div className="flex items-center border border-stone-200 rounded overflow-hidden">

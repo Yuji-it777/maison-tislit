@@ -31,22 +31,6 @@ export default function ReturnsPolicyPage() {
 
           <section>
             <h2 className="text-lg font-semibold text-stone-800 mb-3" style={{ fontFamily: "'Raleway', sans-serif" }}>
-              {locale === 'en' ? 'Custom Made Items' : 'Artikelen op maat'}
-            </h2>
-            <p className="font-semibold text-stone-800">
-              {locale === 'en' 
-                ? 'Please note that custom-made items cannot be returned or exchanged.' 
-                : 'Houd er rekening mee dat artikelen op maat niet kunnen worden geretourneerd of geruild.'}
-            </p>
-            <p className="mt-2">
-              {locale === 'en'
-                ? 'Because these items are tailored specifically to your measurements, we cannot restock or resell them. Please ensure your measurements are accurate before submitting your order.'
-                : 'Omdat deze artikelen specifiek op uw maten zijn afgestemd, kunnen we ze niet terug in voorraad nemen of doorverkopen. Zorg ervoor dat uw maten nauwkeurig zijn voordat u uw bestelling plaatst.'}
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-lg font-semibold text-stone-800 mb-3" style={{ fontFamily: "'Raleway', sans-serif" }}>
               {locale === 'en' ? 'How to Return' : 'Hoe retourneert u een artikel'}
             </h2>
             <ol className="list-decimal pl-5 space-y-2">

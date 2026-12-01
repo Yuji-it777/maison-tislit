@@ -213,7 +213,6 @@ export default function ContactPage() {
                   >
                     <option value="">—</option>
                     <option value={t('contact.subjectGeneral')}>{t('contact.subjectGeneral')}</option>
-                    <option value={t('contact.subjectCustom')}>{t('contact.subjectCustom')}</option>
                     <option value={t('contact.subjectWholesale')}>{t('contact.subjectWholesale')}</option>
                     <option value={t('contact.subjectPress')}>{t('contact.subjectPress')}</option>
                   </select>

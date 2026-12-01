@@ -27,13 +27,6 @@ export interface CartItem extends Product {
   quantity: number;
   selectedSize: string;
   selectedColor: string;
-  customMeasurements?: {
-    shoulders: string;
-    bust: string;
-    waist: string;
-    hips: string;
-    length: string;
-  };
 }
 
 export interface User {

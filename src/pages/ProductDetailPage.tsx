@@ -14,7 +14,7 @@ import { categoryByDbValue } from '../config/categories';
 import { productMaterial } from '../utils/productMaterial';
 import { productAlt, productName as localizeProductName, productDescription, colorName } from '../utils/productAlt';
 import { productPhotos, absolutePhotoUrl } from '../utils/productPhotos';
-import { productMedia, mediaKindIndexes } from '../utils/productMedia';
+import { productMedia, mediaKindIndexes, findMediaIndexForColor } from '../utils/productMedia';
 import { Play } from 'lucide-react';
 import { buildBreadcrumbJsonLd } from '../utils/breadcrumbJsonLd';
 
@@ -71,9 +71,6 @@ export default function ProductDetailPage() {
   const [selectedColor, setSelectedColor] = useState('');
   const [quantity, setQuantity] = useState(1);
   const [showSizeGuide, setShowSizeGuide] = useState(false);
-  const [customMeasurements, setCustomMeasurements] = useState({
-    shoulders: '', bust: '', waist: '', hips: '', length: ''
-  });
   const [mediaIndex, setMediaIndex] = useState(0);
   const [showReviewForm, setShowReviewForm] = useState(false);
   const [newRating, setNewRating] = useState(0);
@@ -183,17 +180,15 @@ export default function ProductDetailPage() {
     showToast(t('review.submitted'), 'success');
   };
 
+  const handleSelectColor = (color: string) => {
+    setSelectedColor(color);
+    const idx = findMediaIndexForColor(media, color);
+    if (idx !== -1) setMediaIndex(idx);
+  };
+
   const handleAdd = () => {
     if (outOfStock) return;
-    if (selectedSize === 'Custom') {
-      if (!customMeasurements.shoulders || !customMeasurements.bust || !customMeasurements.waist || !customMeasurements.hips || !customMeasurements.length) {
-        showToast(locale === 'en' ? 'Please fill all custom measurements' : 'Vul alle persoonlijke maten in', 'error');
-        return;
-      }
-      addToCart(product, selectedSize, selectedColor, quantity, customMeasurements);
-    } else {
-      addToCart(product, selectedSize, selectedColor, quantity);
-    }
+    addToCart(product, selectedSize, selectedColor, quantity);
   };
 
   return (
@@ -319,7 +314,7 @@ export default function ProductDetailPage() {
                 {product.colors.map(c => (
                   <button
                     key={c}
-                    onClick={() => setSelectedColor(c)}
+                    onClick={() => handleSelectColor(c)}
                     className={`px-3 py-1.5 text-xs border transition-all ${
                       selectedColor === c
                         ? 'bg-stone-800 text-white border-stone-800'
@@ -345,7 +340,7 @@ export default function ProductDetailPage() {
                 </button>
               </div>
               <div className="flex flex-wrap gap-2">
-                {[...product.sizes, 'Custom'].map(s => (
+                {product.sizes.map(s => (
                   <button
                     key={s}
                     onClick={() => setSelectedSize(s)}
@@ -355,30 +350,10 @@ export default function ProductDetailPage() {
                         : 'border-stone-300 text-stone-600 hover:border-stone-600'
                     }`}
                   >
-                    {s === 'Custom' ? (locale === 'en' ? 'Custom' : 'Op maat') : s}
+                    {s}
                   </button>
                 ))}
               </div>
-
-              {selectedSize === 'Custom' && (
-                <div className="mt-4 p-4 bg-stone-50 border border-stone-200">
-                  <p className="text-xs text-stone-500 mb-3">{locale === 'en' ? 'Please provide your measurements in cm:' : 'Geef uw maten in cm:'}</p>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                    {['shoulders', 'bust', 'waist', 'hips', 'length'].map(measure => (
-                      <div key={measure}>
-                        <label className="block text-[10px] uppercase tracking-widest text-stone-600 mb-1">{measure}</label>
-                        <input
-                          type="number"
-                          value={(customMeasurements as any)[measure]}
-                          onChange={e => setCustomMeasurements(prev => ({ ...prev, [measure]: e.target.value }))}
-                          className="w-full border border-stone-300 px-2 py-1.5 text-xs text-stone-800 focus:outline-none focus:border-brand"
-                          placeholder="cm"
-                        />
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
             </div>
 
             <div className="flex items-center gap-4 mb-6">
