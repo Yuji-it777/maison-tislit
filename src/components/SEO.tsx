@@ -71,7 +71,7 @@ export default function SEO({
   description,
   image,
   url,
-  type,
+  type = 'website',
   productPrice,
   noindex = false,
 }: SEOProps) {
