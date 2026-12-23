@@ -103,7 +103,7 @@ export default function AdminPage() {
         </div>
       </aside>
       <main className="flex-1 ml-[200px] p-6">
-        {section === 'overview' && <OverviewSection />}
+        {section === 'overview' && <OverviewSection goSection={setSection} />}
         {section === 'stock' && <StockSection />}
         {section === 'orders' && <OrdersSection />}
         {section === 'messages' && <MessagesSection />}
@@ -115,7 +115,7 @@ export default function AdminPage() {
 }
 
 /* ───── Overview ───── */
-function OverviewSection() {
+function OverviewSection({ goSection }: { goSection: (s: Section) => void }) {
   const navigate = useNavigate();
   const [products, setProducts] = useState<ProductRow[]>([]);
   const [orders, setOrders] = useState<OrderRow[]>([]);
@@ -211,7 +211,7 @@ function OverviewSection() {
         <div className="rounded-xl p-5" style={{ background: '#fff', border: '0.5px solid rgba(0,0,0,0.06)' }}>
           <div className="flex items-center justify-between mb-4">
             <div className="text-sm font-semibold" style={{ color: '#444' }}>Low stock alerts</div>
-            <button className="text-[11px] font-medium hover:underline" style={{ color: GOLD }}>Manage stock →</button>
+            <button onClick={() => goSection('stock')} className="text-[11px] font-medium hover:underline" style={{ color: GOLD }}>Manage stock →</button>
           </div>
           {lowStock.length === 0 ? (
             <p className="text-xs" style={{ color: '#bbb' }}>Aucune alerte.</p>
@@ -236,7 +236,7 @@ function OverviewSection() {
         <div className="rounded-xl p-5" style={{ background: '#fff', border: '0.5px solid rgba(0,0,0,0.06)' }}>
           <div className="flex items-center justify-between mb-4">
             <div className="text-sm font-semibold" style={{ color: '#444' }}>Recent orders</div>
-            <button className="text-[11px] font-medium hover:underline" style={{ color: GOLD }}>View all →</button>
+            <button onClick={() => goSection('orders')} className="text-[11px] font-medium hover:underline" style={{ color: GOLD }}>View all →</button>
           </div>
           <table className="w-full text-sm">
             <thead>
@@ -840,7 +840,10 @@ function MessagesSection() {
     if (!selected) return;
     setMessages(prev => prev.map(m => m.id === selected.id ? { ...m, reply: replyText } : m));
     updateMessage(selected.id, { reply: replyText }).catch(() => {});
-    alert('Réponse envoyée à ' + selected.email);
+    // No email service exists, so the reply only reaches the customer if the
+    // admin actually sends it: hand off to their mail client pre-filled.
+    const mailto = `mailto:${selected.email}?subject=${encodeURIComponent(`Re: ${selected.subject}`)}&body=${encodeURIComponent(replyText)}`;
+    window.location.href = mailto;
   };
 
   const deleteMsg = async (id: number) => {
@@ -960,11 +963,24 @@ function NewsletterSection() {
 
 /* ───── Users ───── */
 function UsersSection() {
+  const { user } = useApp();
   const [profiles, setProfiles] = useState<ProfileRow[]>([]);
 
   useEffect(() => { getProfiles().then(setProfiles).catch(() => {}); }, []);
 
   const toggleActive = async (id: string, current: boolean) => {
+    if (current) {
+      if (user && id === user.id) {
+        alert('You cannot revoke your own admin access.');
+        return;
+      }
+      const adminCount = profiles.filter(p => p.is_admin).length;
+      if (adminCount <= 1) {
+        alert('Cannot revoke admin access: this is the last admin account.');
+        return;
+      }
+      if (!confirm('Revoke admin access for this user?')) return;
+    }
     await updateProfile(id, { is_admin: !current });
     setProfiles(prev => prev.map(u => u.id === id ? { ...u, is_admin: !u.is_admin } : u));
   };

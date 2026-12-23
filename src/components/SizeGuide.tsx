@@ -2,6 +2,7 @@ import { useTranslation } from '../context/LanguageContext';
 
 interface Props {
   onClose: () => void;
+  category?: string;
 }
 
 const SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
@@ -27,13 +28,14 @@ const MEASUREMENTS: Record<string, { bust: number[]; waist: number[]; hips: numb
   },
 };
 
-export default function SizeGuide({ onClose }: Props) {
+export default function SizeGuide({ onClose, category }: Props) {
   const { locale } = useTranslation();
 
   const HEADERS = ['Maat', 'Borst (cm)', 'Taille (cm)', 'Heupen (cm)', 'Lengte (cm)'];
   const HEADERS_EN = ['Size', 'Bust (cm)', 'Waist (cm)', 'Hips (cm)', 'Length (cm)'];
   const headers = locale === 'en' ? HEADERS_EN : HEADERS;
-  const data = MEASUREMENTS.djellaba;
+  const categoryKey = (category ?? '').toLowerCase();
+  const data = MEASUREMENTS[categoryKey] ?? MEASUREMENTS.djellaba;
 
   return (
     <div

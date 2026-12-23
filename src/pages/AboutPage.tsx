@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import { useApp } from '../context/AppContext';
 import { useTranslation } from '../context/LanguageContext';
 import SEO from '../components/SEO';

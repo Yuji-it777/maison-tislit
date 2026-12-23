@@ -7,10 +7,14 @@ import type { OrderRow } from '../supabase/types';
 import { Heart, Package } from 'lucide-react';
 import SEO from '../components/SEO';
 
-const statusLabel: Record<string, string> = {
-  pending: 'In afwachting',
-  shipped: 'Verzonden',
-  delivered: 'Geleverd',
+const statusLabel = (status: string, locale: string): string => {
+  const labels: Record<string, { en: string; nl: string }> = {
+    pending: { en: 'Pending', nl: 'In afwachting' },
+    shipped: { en: 'Shipped', nl: 'Verzonden' },
+    delivered: { en: 'Delivered', nl: 'Geleverd' },
+  };
+  const hit = labels[status];
+  return hit ? (locale === 'nl' ? hit.nl : hit.en) : status;
 };
 
 const statusColor: Record<string, string> = {
@@ -82,7 +86,7 @@ export default function AccountPage() {
                         onClick={() => setCurrentPage('shop')}
                         className="bg-white text-stone-800 text-xs px-3 py-2 rounded-full opacity-0 group-hover:opacity-100 transition-all font-medium"
                       >
-                        Voir
+                        {t('shop.viewDetails')}
                       </button>
                     </div>
                     <div className="p-2">
@@ -154,7 +158,7 @@ export default function AccountPage() {
                   <div className="flex items-center gap-4">
                     <span className="text-stone-800 font-bold">{formatPrice(Number(order.total))}</span>
                     <span className={`${statusColor[order.status] || 'bg-stone-100 text-stone-600'} text-xs font-semibold px-3 py-1 rounded-full`}>
-                      {statusLabel[order.status] || order.status}
+                      {statusLabel(order.status, locale)}
                     </span>
                   </div>
                 </div>
@@ -196,7 +200,7 @@ export default function AccountPage() {
                       onClick={() => setCurrentPage('shop')}
                       className="bg-white text-stone-800 text-xs px-3 py-2 rounded-full opacity-0 group-hover:opacity-100 transition-all font-medium"
                     >
-                      Voir
+                      {t('shop.viewDetails')}
                     </button>
                   </div>
                   <div className="p-2">

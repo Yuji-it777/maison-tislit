@@ -30,7 +30,7 @@ const badgeKey = (badge: string): string => {
 };
 
 export default function ShopPage() {
-  const { products, loadingProducts } = useApp();
+  const { products, loadingProducts, productsError, refreshProducts } = useApp();
   const { t, locale } = useTranslation();
   const { categorySlug } = useParams();
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
@@ -155,6 +155,17 @@ export default function ShopPage() {
 
       {/* Products Grid */}
       <div className="max-w-7xl mx-auto px-6 py-12">
+        {productsError && (
+          <div className="mb-8 flex flex-col sm:flex-row items-center justify-between gap-3 bg-red-50 border border-red-200 text-red-800 px-5 py-4 rounded-lg" role="alert">
+            <span className="text-sm text-center sm:text-left">{t('shop.loadError')}</span>
+            <button
+              onClick={() => refreshProducts()}
+              className="flex-shrink-0 bg-red-700 hover:bg-red-800 text-white text-xs px-5 py-2 rounded tracking-wider uppercase transition-colors"
+            >
+              {t('shop.retry')}
+            </button>
+          </div>
+        )}
         {isDjellabaComingSoon ? (
           <div className="text-center py-20 max-w-2xl mx-auto" data-testid="djellaba-coming-soon">
             <p className="text-3xl text-stone-800 font-bold mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>{t('shop.djellabaSoonTitle')}</p>

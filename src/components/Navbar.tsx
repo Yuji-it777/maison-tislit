@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { Heart } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import { useLocation } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
 import { useTranslation, stripLocale, localizePath } from '../context/LanguageContext';
 
 export default function Navbar() {
-  const { currentPage, setCurrentPage, user, isAdmin, logout, cartCount, wishlist, currency, setCurrency } = useApp();
+  const { currentPage, setCurrentPage, user, isAdmin, logout, cartCount, wishlist } = useApp();
   const { t, locale, setLocale } = useTranslation();
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -76,18 +76,6 @@ export default function Navbar() {
             >
               {locale === 'nl' ? 'EN' : 'NL'}
             </a>
-
-            {/* Currency Toggle */}
-            <select
-              value={currency}
-              onChange={(e) => setCurrency(e.target.value as any)}
-              aria-label="Currency"
-              className="text-xs font-bold tracking-wider uppercase px-2 py-1.5 border border-stone-300 rounded text-stone-600 bg-transparent hover:border-brand hover:text-brand transition-colors focus:outline-none cursor-pointer"
-            >
-              <option value="MAD">MAD</option>
-              <option value="EUR">EUR</option>
-              <option value="USD">USD</option>
-            </select>
 
             {/* Wishlist */}
             <button

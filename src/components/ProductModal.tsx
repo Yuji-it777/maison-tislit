@@ -44,9 +44,13 @@ export default function ProductModal({ product, onClose }: Props) {
     ? Math.round((productReviews.reduce((s, r) => s + r.rating, 0) / productReviews.length) * 10) / 10
     : 0;
 
-  const handleSubmitReview = () => {
+  const handleSubmitReview = async () => {
     if (!newName.trim() || newRating === 0 || !newComment.trim()) return;
-    addReview(product.id, newRating, newComment.trim(), newName.trim());
+    const ok = await addReview(product.id, newRating, newComment.trim(), newName.trim());
+    if (!ok) {
+      showToast(t('review.submitError'), 'error');
+      return;
+    }
     setNewRating(0);
     setNewComment('');
     setNewName('');
@@ -360,7 +364,7 @@ export default function ProductModal({ product, onClose }: Props) {
         </div>
       </div>
 
-      {showSizeGuide && <SizeGuide onClose={() => setShowSizeGuide(false)} />}
+      {showSizeGuide && <SizeGuide onClose={() => setShowSizeGuide(false)} category={product.category} />}
     </>,
     document.body
   );

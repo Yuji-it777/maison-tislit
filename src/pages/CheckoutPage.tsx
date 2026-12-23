@@ -30,7 +30,7 @@ export default function CheckoutPage() {
     note: '',
   });
 
-  const isMorocco = form.country === 'Maroc' || form.country === 'Morocco';
+  const isMorocco = !form.country || form.country === 'Maroc' || form.country === 'Morocco' || form.country === 'Marokko';
   const shipping = isMorocco ? (cartTotal >= 2000 ? 0 : 60) : 200;
   const total = cartTotal + shipping;
 
@@ -46,7 +46,9 @@ export default function CheckoutPage() {
         customer_name: form.name,
         customer_email: form.email,
         total,
-        address: form.address,
+        // orders has no country/postal-code columns: fold them into the
+        // address so the admin order view keeps the full delivery address.
+        address: [form.address, form.zip, form.country].filter(Boolean).join(', '),
         city: form.city,
         phone: form.phone,
         payment_method: 'whatsapp',
@@ -95,6 +97,26 @@ export default function CheckoutPage() {
   };
 
   const inputClass = 'w-full border border-stone-200 px-4 py-3 text-sm text-stone-800 placeholder-stone-400 focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand transition-all';
+
+  if (cart.length === 0) {
+    return (
+      <div className="pt-20 min-h-screen bg-stone-50 flex items-center justify-center px-6">
+        <SEO noindex />
+        <div className="text-center">
+          <h1 className="text-3xl font-bold text-stone-800 mb-3" style={{ fontFamily: "'Cinzel', serif" }}>
+            {t('cart.emptyTitle')}
+          </h1>
+          <p className="text-stone-500 mb-8">{t('cart.emptyText')}</p>
+          <button
+            onClick={() => setCurrentPage('shop')}
+            className="bg-stone-800 hover:bg-brand text-white px-10 py-4 text-sm tracking-widest uppercase transition-colors"
+          >
+            {t('cart.seeShop')}
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="pt-20 min-h-screen bg-stone-50">
@@ -216,7 +238,7 @@ export default function CheckoutPage() {
               {/* Order items recap */}
               <div className="border-t border-stone-100 pt-4 mb-6 space-y-3">
                 {cart.map(item => (
-                  <div key={`${item.id}-${item.selectedSize}`} className="flex items-center gap-3 text-sm">
+                  <div key={`${item.id}-${item.selectedSize}-${item.selectedColor}`} className="flex items-center gap-3 text-sm">
                     <img src={item.image} alt={productAlt(item, locale)} loading="lazy" width={48} height={56} className="w-12 h-14 object-contain flex-shrink-0 bg-stone-100" />
                     <div className="flex-1 min-w-0">
                       <p className="text-xs font-semibold text-stone-700 truncate">{productName(item, locale)}</p>
@@ -296,7 +318,7 @@ export default function CheckoutPage() {
             </h2>
             <div className="space-y-4 mb-5">
               {cart.map(item => (
-                <div key={`${item.id}-${item.selectedSize}`} className="flex gap-3">
+                <div key={`${item.id}-${item.selectedSize}-${item.selectedColor}`} className="flex gap-3">
                   <img src={item.image} alt={productAlt(item, locale)} loading="lazy" width={56} height={64} className="w-14 h-16 object-contain flex-shrink-0 bg-stone-100" />
                   <div className="flex-1 min-w-0">
                     <p className="text-xs font-semibold text-stone-700 truncate">{productName(item, locale)}</p>

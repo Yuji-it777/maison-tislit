@@ -76,6 +76,8 @@ const nl = {
   'shop.catAll': 'Alles bekijken',
   'shop.itemsFound': 'artikel(en) gevonden',
   'shop.noItems': 'Geen artikelen in deze categorie',
+  'shop.loadError': 'Producten laden mislukt. Controleer uw verbinding en probeer opnieuw.',
+  'shop.retry': 'Opnieuw proberen',
   'shop.djellabaSoonTitle': 'Nieuwe djellaba\u2019s binnenkort beschikbaar',
   'shop.djellabaSoonBody': 'Onze eerste djellaba\u2019s zijn onderweg. Ontdek hieronder alvast onze andere collecties — of neem contact met ons op voor vragen.',
   // Categoriepagina-headers (/shop/djellaba enz.) — sleutelachtervoegsel volgt CategoryPage.name
@@ -254,6 +256,7 @@ const nl = {
   'review.login': 'Log in om te Beoordelen',
   'review.submit': 'Verzenden',
   'review.submitting': 'Verzenden...',
+  'review.submitError': 'Uw review kon niet worden verzonden. Probeer opnieuw.',
   'review.yourRating': 'Uw Beoordeling',
   'review.yourReview': 'Uw Beoordeling',
   'review.placeholder': 'Deel uw mening...',

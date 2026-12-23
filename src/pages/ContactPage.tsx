@@ -8,7 +8,7 @@ import Captcha from '../components/Captcha';
 import SEO from '../components/SEO';
 
 export default function ContactPage() {
-  const { t } = useTranslation();
+  const { t, locale } = useTranslation();
   const { showToast } = useApp();
   const formRef = useRef<HTMLFormElement>(null);
   const [sending, setSending] = useState(false);
@@ -244,7 +244,7 @@ export default function ContactPage() {
                 </button>
                 {cooldown > 0 && (
                   <p className="text-xs text-stone-500 text-center mt-2">
-                    Please wait {cooldown}s before sending again
+                    {locale === 'nl' ? `Wacht ${cooldown}s voordat u opnieuw verzendt` : `Please wait ${cooldown}s before sending again`}
                   </p>
                 )}
               </form>

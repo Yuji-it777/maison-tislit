@@ -52,11 +52,12 @@ interface AppContextType {
 
   products: Product[];
   loadingProducts: boolean;
+  productsError: boolean;
   refreshProducts: () => Promise<void>;
 
   reviews: Review[];
   fetchProductReviews: (productId: number) => Promise<void>;
-  addReview: (productId: number, rating: number, comment: string, name: string) => void;
+  addReview: (productId: number, rating: number, comment: string, name: string) => Promise<boolean>;
 
   currency: Currency;
   setCurrency: (currency: Currency) => void;
@@ -162,6 +163,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   };
   const [products, setProducts] = useState<Product[]>([]);
   const [loadingProducts, setLoadingProducts] = useState(false);
+  const [productsError, setProductsError] = useState(false);
   const { t, locale } = useTranslation();
   const isAdmin = profile?.is_admin === true;
 
@@ -267,8 +269,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
     try {
       const rows = await getProducts();
       setProducts(rows.map(mapSupabaseProduct));
+      setProductsError(false);
     } catch (err) {
       console.error('Failed to load products:', err);
+      setProductsError(true);
     } finally {
       setLoadingProducts(false);
     }
@@ -280,9 +284,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
       setLoadingProducts(true);
       try {
         const rows = await getProducts();
-        if (!cancelled) setProducts(rows.map(mapSupabaseProduct));
+        if (!cancelled) { setProducts(rows.map(mapSupabaseProduct)); setProductsError(false); }
       } catch (err) {
         console.error('Failed to load products:', err);
+        if (!cancelled) setProductsError(true);
       } finally {
         if (!cancelled) setLoadingProducts(false);
       }
@@ -297,7 +302,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   /* ───── Shipping calculation ───── */
   const calculateShipping = useCallback((subtotal: number, country?: string): number => {
-    const isMorocco = !country || country === 'Maroc' || country === 'Morocco';
+    const isMorocco = !country || country === 'Maroc' || country === 'Morocco' || country === 'Marokko';
     return isMorocco ? (subtotal >= 2000 ? 0 : 60) : 200;
   }, []);
 
@@ -393,17 +398,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
       });
       const review = mapReviewRow(row);
       setReviews(prev => [review, ...prev]);
-    } catch {
-      const review: Review = {
-        id: Date.now(),
-        productId,
-        userId: user?.id || '',
-        userName: reviewerName,
-        rating,
-        comment,
-        createdAt: new Date().toISOString(),
-      };
-      setReviews(prev => [review, ...prev]);
+      return true;
+    } catch (err) {
+      // Do not fake success: a local-only review would vanish for everyone
+      // else. Callers surface the failure instead.
+      console.error('Failed to save review:', err);
+      return false;
     }
   };
 
@@ -420,7 +420,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       wishlist, toggleWishlist, isInWishlist,
       orderPlaced, setOrderPlaced,
       orderDetails, setOrderDetails,
-      products, loadingProducts, refreshProducts,
+      products, loadingProducts, productsError, refreshProducts,
       reviews, fetchProductReviews, addReview,
       currency, setCurrency,
       formatPrice,

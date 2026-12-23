@@ -21,7 +21,7 @@ const badgeKey = (badge: string): string => {
 };
 
 export default function HomePage() {
-  const { setCurrentPage, products, loadingProducts, isInWishlist, toggleWishlist, showToast, formatPrice } = useApp();
+  const { setCurrentPage, products, loadingProducts, productsError, refreshProducts, isInWishlist, toggleWishlist, showToast, formatPrice } = useApp();
   const { t, locale } = useTranslation();
   const storyRef = useScrollReveal<HTMLDivElement>();
   const categoriesRef = useStaggerReveal<HTMLDivElement>(0.15);
@@ -205,7 +205,7 @@ export default function HomePage() {
                 {t('home.discoverShop')}
               </button>
               <button
-                onClick={() => setCurrentPage('shop')}
+                onClick={() => document.getElementById('featured')?.scrollIntoView({ behavior: 'smooth' })}
                 className="hero-btn border border-white/30 text-white hover:border-brand hover:text-brand px-8 py-4 text-sm tracking-widest uppercase font-medium transition-all duration-300"
                 style={{ fontFamily: "'Raleway', sans-serif" }}
               >
@@ -293,7 +293,18 @@ export default function HomePage() {
       </section>
 
       {/* Featured Products */}
-      <section className="py-20 px-6 bg-stone-50">
+      <section id="featured" className="py-20 px-6 bg-stone-50">
+        {productsError && (
+          <div className="max-w-3xl mx-auto mb-10 flex flex-col sm:flex-row items-center justify-between gap-3 bg-red-50 border border-red-200 text-red-800 px-5 py-4 rounded-lg" role="alert">
+            <span className="text-sm text-center sm:text-left">{t('shop.loadError')}</span>
+            <button
+              onClick={() => refreshProducts()}
+              className="flex-shrink-0 bg-red-700 hover:bg-red-800 text-white text-xs px-5 py-2 rounded tracking-wider uppercase transition-colors"
+            >
+              {t('shop.retry')}
+            </button>
+          </div>
+        )}
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-14">
             <div className="flex items-center justify-center gap-4 mb-4">

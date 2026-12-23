@@ -76,6 +76,8 @@ const en = {
   'shop.catAll': 'View All',
   'shop.itemsFound': 'item(s) found',
   'shop.noItems': 'No items in this category',
+  'shop.loadError': 'Could not load products. Check your connection and try again.',
+  'shop.retry': 'Retry',
   'shop.djellabaSoonTitle': 'New djellabas coming soon',
   'shop.djellabaSoonBody': "Our first djellabas are on the way. Meanwhile, explore our other collections below — or get in touch with our team.",
   // Category page headers (/shop/djellaba etc.) — key suffix matches CategoryPage.name
@@ -255,6 +257,7 @@ const en = {
   'review.login': 'Login to Review',
   'review.submit': 'Submit',
   'review.submitting': 'Submitting...',
+  'review.submitError': 'Could not submit your review. Please try again.',
   'review.yourRating': 'Your Rating',
   'review.yourReview': 'Your Review',
   'review.placeholder': 'Share your thoughts...',

@@ -17,7 +17,7 @@ export default function Toast() {
   };
 
   return (
-    <div className={`fixed bottom-6 right-6 z-[9999] flex items-center gap-3 px-5 py-4 rounded-lg border text-white shadow-2xl transition-all duration-300 ${colors[toast.type]}`}
+    <div className={`fixed bottom-24 right-6 z-[9999] flex items-center gap-3 px-5 py-4 rounded-lg border text-white shadow-2xl transition-all duration-300 ${colors[toast.type]}`}
       style={{ minWidth: 280 }}
     >
       <span className="text-lg font-bold">{icons[toast.type]}</span>

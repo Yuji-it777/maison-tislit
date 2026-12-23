@@ -90,7 +90,8 @@ export default function OrderDetailPage() {
 
   const subtotal = items.reduce((sum, i) => sum + Number(i.price) * i.quantity, 0);
   const total = Number(order.total);
-  const shipping = total - subtotal - (order.payment_method === 'cod' ? Math.round(subtotal * 0.05) : 0);
+  const codFee = order.payment_method === 'cod' ? Math.round(subtotal * 0.05) : 0;
+  const shipping = Math.max(0, total - subtotal - codFee);
 
   return (
     <div className="min-h-screen" style={{ background: BG }}>
